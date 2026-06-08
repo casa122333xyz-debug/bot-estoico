@@ -1,7 +1,23 @@
 import os
 import telebot
 from telebot import types
+import threading
+from http.server import BaseHTTPRequestHandler, HTTPServer
+import os
 
+class CambiarParaRender(BaseHTTPRequestHandler):
+    def do_GET(self):
+        self.send_response(200)
+        self.send_header("Content-type", "text/html")
+        self.end_headers()
+        self.wfile.write(b"El Puente Estoico - Sistema Operativo")
+
+def iniciar_servidor_falso():
+    puerto = int(os.environ.get("PORT", 8000))
+    servidor = HTTPServer(("0.0.0.0", puerto), CambiarParaRender)
+    servidor.serve_forever()
+
+threading.Thread(target=iniciar_servidor_falso, daemon=True).start()
 # =====================================================================
 # 1. CONFIGURACIÓN GENERAL
 # =====================================================================
